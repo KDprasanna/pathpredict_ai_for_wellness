@@ -1,60 +1,157 @@
 # PathPredict AI for Wellness
 
 ## Project Overview
-PathPredict AI for Wellness is a Python-based machine learning project that demonstrates diabetes and heart disease classification using publicly available datasets.
 
-## Features
-- Diabetes dataset preview
-- Diabetes classification model
-- Heart disease classification model
-- Random Forest machine learning algorithm
-- Model evaluation using accuracy, confusion matrix and classification report
-- Interactive command-line menu
+PathPredict AI for Wellness is a machine learning-based project designed to demonstrate the classification of two chronic diseases: Diabetes and Heart Disease.
+
+The project uses Python and machine learning algorithms to analyse health-related input data and generate educational classification results.
+
+## Objectives
+
+- Analyse health-related datasets.
+- Build machine learning classification models.
+- Demonstrate diabetes classification.
+- Demonstrate heart disease classification.
+- Evaluate model performance.
+- Generate predictions using user input.
 
 ## Technologies Used
+
 - Python
 - Pandas
 - NumPy
 - Scikit-learn
 - Machine Learning
+- VS Code
 
-## Datasets
-1. Diabetes dataset: diabetes.csv
-2. Heart disease dataset: UCI Cleveland Heart Disease Dataset
+## Machine Learning Models
 
-Heart disease dataset source:
-https://archive.ics.uci.edu/dataset/45/heart+disease
+### 1. Diabetes Classification
 
-## Project Files
-- main.py - Main application menu
-- data_analysis.py - Diabetes dataset analysis
-- model.py - Diabetes model training
-- prediction.py - Diabetes classification demonstration
-- heart_disease_model.py - Heart disease model training and prediction
-- requirements.txt - Required Python libraries
-- data/ - Dataset files
+- Algorithm: Logistic Regression
+- Dataset: Diabetes dataset
+- Total records: 768
+- Input features: 8
+- Target column: `y`
+- Test accuracy: 71.43%
 
-## Installation
+### 2. Heart Disease Classification
 
-Install the required libraries:
+- Algorithm: Random Forest Classifier
+- Dataset: Cleveland Heart Disease dataset
+- Input features: 13
+- Test accuracy: Approximately 89%
+
+*Accuracy values are from the current test runs and are educational results, not clinical performance claims.*
+
+## Project Features
+
+- Diabetes dataset analysis
+- Statistical data summary
+- Diabetes model training and evaluation
+- Diabetes prediction using user inputs
+- Heart disease model training and evaluation
+- Heart disease prediction using user inputs
+- Confusion matrix and classification report
+- Interactive command-line menu
+
+## Project Structure
+
+```text
+pathpredict_ai_wellness/
+│
+├── data/
+│   ├── diabetes.csv
+│   └── processed.cleveland.data
+│
+├── data_analysis.py
+├── model.py
+├── prediction.py
+├── heart_disease_model.py
+├── main.py
+├── requirements.txt
+├── wellness_model.pkl
+├── heart_disease_model.pkl
+└── README.md
+```
+
+## Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/KDprasanna/pathpredict_ai_wellness.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd pathpredict_ai_wellness
+```
+
+### Step 3: Install Required Libraries
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the Project
+### Step 4: Run Data Analysis
+
+```bash
+python data_analysis.py
+```
+
+### Step 5: Train the Diabetes Model
+
+```bash
+python model.py
+```
+
+### Step 6: Train the Heart Disease Model
+
+```bash
+python heart_disease_model.py
+```
+
+### Step 7: Run the Main Application
 
 ```bash
 python main.py
 ```
 
-## Main Menu
-1. View Diabetes Dataset
-2. View Diabetes Model Information
-3. Run Diabetes Classification
-4. Train Heart Disease Model
-5. Run Heart Disease Classification
-6. Exit
+## Model Evaluation
+
+The models are evaluated using:
+
+- Accuracy Score
+- Confusion Matrix
+- Precision
+- Recall
+- F1-Score
+- Classification Report
+
+## Future Enhancements
+
+- Develop a web-based user interface.
+- Add more chronic disease datasets.
+- Improve model evaluation and validation.
+- Create interactive health data visualizations.
+- Add secure user data management.
 
 ## Disclaimer
-This project is developed for educational purposes only. Predictions are experimental outputs from machine learning models and must not be used for medical diagnosis, treatment, or health decisions.
+
+This project is developed for educational and learning purposes only.
+
+The predictions are not medical diagnoses and must not be used for medical decisions. Consult qualified healthcare professionals for medical advice.
+
+## Author
+
+**KAMASANI DILLI PRASANNA**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: https://github.com/KDprasanna
+
+## Project Status
+
+Educational machine learning prototype with diabetes and heart disease classification demonstrations.

@@ -2,56 +2,43 @@ import pickle
 import pandas as pd
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "wellness_model.pkl"
-
-# Load trained model
-with open(MODEL_PATH, "rb") as file:
-    model = pickle.load(file)
-
 def run_prediction():
-    print("\n===== PATHPREDICT AI =====")
-    print("Educational Diabetes Classification")
-    print("Enter the following sample values:\n")
+    model_path = Path(__file__).parent / "wellness_model.pkl"
 
-    try:
-        pregnancies = float(input("Pregnancies: "))
-        glucose = float(input("Glucose: "))
-        blood_pressure = float(input("Blood Pressure: "))
-        skin_thickness = float(input("Skin Thickness: "))
-        insulin = float(input("Insulin: "))
-        bmi = float(input("BMI: "))
-        diabetes_pedigree = float(input("Diabetes Pedigree Function: "))
-        age = float(input("Age: "))
+    with open(model_path, "rb") as file:
+        model = pickle.load(file)
 
-        values = pd.DataFrame([{
-            "Pregnancies": pregnancies,
-            "Glucose": glucose,
-            "BloodPressure": blood_pressure,
-            "SkinThickness": skin_thickness,
-            "Insulin": insulin,
-            "BMI": bmi,
-            "DiabetesPedigreeFunction": diabetes_pedigree,
-            "Age": age
-        }])
+    features = [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+    ]
 
-        result = model.predict(values)[0]
-        probabilities = model.predict_proba(values)[0]
+    print("\n===== DIABETES CLASSIFICATION DEMO =====")
+    print("Enter the following details:")
 
-        print("\n===== MODEL RESULT =====")
+    values = []
+    for feature in features:
+        value = float(input(f"{feature}: "))
+        values.append(value)
 
-        if result == 1:
-            print("Dataset classification: Positive (class 1)")
-        else:
-            print("Dataset classification: Negative (class 0)")
+    patient_data = pd.DataFrame([values], columns=features)
 
-        print(f"Model probability for class 1: {probabilities[1]:.2%}")
+    prediction = model.predict(patient_data)[0]
+    probability = model.predict_proba(patient_data)[0][1]
 
-        print("\nNote: This is an educational model result,")
-        print("not a medical diagnosis or personal health assessment.")
+    print("\n===== MODEL RESULT =====")
 
-    except ValueError:
-        print("Please enter valid numeric values.")
+    if prediction == 1:
+        print("Dataset classification: Positive (class 1)")
+    else:
+        print("Dataset classification: Negative (class 0)")
 
-if __name__ == "__main__":
-    run_prediction()
+    print(f"Model probability for class 1: {probability * 100:.2f}%")
+    print("\nEducational demonstration only.")
+    print("This result is not a medical diagnosis.")

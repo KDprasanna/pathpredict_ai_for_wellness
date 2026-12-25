@@ -1,64 +1,50 @@
 import pandas as pd
 import pickle
-from pathlib import Path
 
 from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-# Load dataset
-BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "data" / "diabetes.csv"
+# Load the diabetes dataset
+df = pd.read_csv("data/diabetes.csv")
 
-df = pd.read_csv(DATA_PATH)
-
-# Input columns
-features = [
-    "Pregnancies",
-    "Glucose",
-    "BloodPressure",
-    "SkinThickness",
-    "Insulin",
-    "BMI",
-    "DiabetesPedigreeFunction",
-    "Age"
-]
-
-X = df[features]
+# Separate input features and actual target labels
+X = df.drop(columns=["y"])
 y = df["y"]
 
-# Divide data into training and testing sets
+# Split data into training and testing sets
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-# Train the machine-learning model
-model = RandomForestClassifier(
-    n_estimators=200,
-    random_state=42,
-    class_weight="balanced"
+# Build the machine-learning pipeline
+model = make_pipeline(
+    SimpleImputer(strategy="median"),
+    StandardScaler(),
+    LogisticRegression(max_iter=1000, random_state=42)
 )
 
+# Train the model
 model.fit(X_train, y_train)
 
-# Test the model
+# Evaluate on unseen test data
 predictions = model.predict(X_test)
 
-accuracy = accuracy_score(y_test, predictions)
-
-print("PATHPREDICT AI - DIABETES CLASSIFICATION")
-print("----------------------------------------")
-print(f"Test Accuracy: {accuracy:.2%}")
+print("\n===== DIABETES MODEL EVALUATION =====")
+print("Dataset records:", len(df))
+print("Training records:", len(X_train))
+print("Testing records:", len(X_test))
+print("Test accuracy:", round(accuracy_score(y_test, predictions) * 100, 2), "%")
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, predictions))
 print("\nClassification Report:")
-print(classification_report(y_test, predictions))
+print(classification_report(y_test, predictions, zero_division=0))
 
 # Save the trained model
-model_path = BASE_DIR / "wellness_model.pkl"
-
-with open(model_path, "wb") as file:
+with open("wellness_model.pkl", "wb") as file:
     pickle.dump(model, file)
 
 print("\nModel trained and saved successfully!")

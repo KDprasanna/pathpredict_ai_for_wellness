@@ -1,70 +1,60 @@
-PathPredict AI for Wellness
+# PathPredict AI for Wellness
 
-Project Overview
+## Project Overview
+PathPredict AI for Wellness is a Python-based machine learning project that demonstrates diabetes and heart disease classification using publicly available datasets.
 
-PathPredict AI for Wellness is an educational machine-learning project that demonstrates diabetes classification using a Random Forest Classifier.
+## Features
+- Diabetes dataset preview
+- Diabetes classification model
+- Heart disease classification model
+- Random Forest machine learning algorithm
+- Model evaluation using accuracy, confusion matrix and classification report
+- Interactive command-line menu
 
-The application allows users to view sample data, understand the trained model, and run a demonstration classification using input values.
-
-Features
-
-- View sample diabetes dataset.
-- Train a Random Forest machine-learning model.
-- Evaluate the model using test data.
-- Save the trained model using Pickle.
-- Enter sample values and run a classification.
-- Display the model's class prediction and probability.
-
-Technologies Used
-
+## Technologies Used
 - Python
 - Pandas
 - NumPy
 - Scikit-learn
-- Pickle
+- Machine Learning
 
-Project Structure
+## Datasets
+1. Diabetes dataset: diabetes.csv
+2. Heart disease dataset: UCI Cleveland Heart Disease Dataset
 
-pathpredict_ai_wellness/
-├── data/
-│   └── diabetes.csv
-├── data_analysis.py
-├── main.py
-├── model.py
-├── prediction.py
-├── wellness_model.pkl
-├── requirements.txt
-└── README.md
+Heart disease dataset source:
+https://archive.ics.uci.edu/dataset/45/heart+disease
 
-Installation
+## Project Files
+- main.py - Main application menu
+- data_analysis.py - Diabetes dataset analysis
+- model.py - Diabetes model training
+- prediction.py - Diabetes classification demonstration
+- heart_disease_model.py - Heart disease model training and prediction
+- requirements.txt - Required Python libraries
+- data/ - Dataset files
 
-1. Install Python.
-2. Install the required libraries:
+## Installation
 
+Install the required libraries:
+
+```bash
 pip install -r requirements.txt
+```
 
-How to Run
+## Run the Project
 
-Train the machine-learning model:
-
-python model.py
-
-Run the application:
-
+```bash
 python main.py
+```
 
-Machine Learning Method
+## Main Menu
+1. View Diabetes Dataset
+2. View Diabetes Model Information
+3. Run Diabetes Classification
+4. Train Heart Disease Model
+5. Run Heart Disease Classification
+6. Exit
 
-The project uses a Random Forest Classifier trained with the dataset's "y" target column.
-
-The dataset is divided into training and testing sets to evaluate model performance.
-
-Limitations and Disclaimer
-
-This is an educational machine-learning demonstration using a limited diabetes dataset. Its predictions are not medically validated and must not be used for diagnosis, treatment, or personal health decisions.
-
-Author
-
-KAMASANI DILLI PRASANNA
-
-B.Tech – Computer Science and Engineering
+## Disclaimer
+This project is developed for educational purposes only. Predictions are experimental outputs from machine learning models and must not be used for medical diagnosis, treatment, or health decisions.
